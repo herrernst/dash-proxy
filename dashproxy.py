@@ -259,7 +259,8 @@ class DashDownloader(HasLogger):
         return self.mpd_base_url + dest # TODO remove hardcoded arrd
 
     def write(self, dest, content):
-        dest = dest[0:dest.rfind('?')]
+        dest = dest[0:(dest.rfind('?') or -1)]
+        self.info('dest1 %s' % dest)
         dest = os.path.join(self.proxy.output_dir, dest)
         f = open(dest, 'wb')
         f.write(content)
